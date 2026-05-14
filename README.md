@@ -156,7 +156,7 @@ El token se almacena localmente utilizando AsyncStorage para mantener la sesión
 
 # 🎥 Video de Demostración
 
-▶️ [Ver video del proyecto en YouTube](#)
+▶️ [Ver video del proyecto en YouTube](https://youtu.be/LczIMR_QCvY?si=07AA37TAB1yY1OtX)
 
 ---
 
