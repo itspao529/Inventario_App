@@ -1,66 +1,177 @@
-Tercer Desafío Práctico: Sistema de Inventario Inteligente (QR)
-🎓 Información Académica
-Institución: Universidad Don Bosco
+# 📦 Sistema de Inventario Inteligente con QR
 
-Facultad: Facultad de Ingeniería
+![React Native](https://img.shields.io/badge/React%20Native-Mobile-blue?logo=react)
+![Node.js](https://img.shields.io/badge/Node.js-Backend-green?logo=node.js)
+![JWT](https://img.shields.io/badge/Auth-JWT-orange)
+![Expo](https://img.shields.io/badge/Expo-Go-black?logo=expo)
+![Status](https://img.shields.io/badge/Estado-Funcional-success)
 
-Escuela: Ingeniería en Computación
+---
 
-Asignatura: Diseño y Programación de Software Multiplataforma
+## 🎓 Información Académica
 
-Estudiantes: * Paola Castillo
+**Institución:** Universidad Don Bosco  
+**Facultad:** Facultad de Ingeniería  
+**Escuela:** Ingeniería en Computación  
+**Asignatura:** Diseño y Programación de Software Multiplataforma  
 
-Ángel Alemán
+### 👨‍💻 Estudiantes
+- Paola Castillo
+- Ángel Alemán
 
-Cumplimiento del desafío: 100%
+✅ **Cumplimiento del desafío:** 100%
 
-📖 Descripción del Proyecto
-Este sistema es una solución integral para la gestión de inventarios mediante códigos QR. Implementa una arquitectura cliente-servidor con una API REST segura y una aplicación móvil funcional que permite:
+---
 
-Autenticación: Acceso seguro de usuarios con JWT.
+# 📖 Descripción del Proyecto
 
-Consulta en Tiempo Real: Escaneo de productos para verificar stock instantáneamente.
+El **Sistema de Inventario Inteligente con QR** es una solución multiplataforma para la gestión de inventarios mediante códigos QR.
 
-Gestión de Existencias: Actualización de inventario con validaciones para evitar stock negativo.
+El proyecto implementa una arquitectura cliente-servidor utilizando una API REST segura y una aplicación móvil desarrollada en React Native.
 
-🛠️ Stack Tecnológico
-Backend (inventario-api)
-Node.js & Express: Servidor de API robusto.
+La aplicación permite:
 
-JWT (JSON Web Tokens): Seguridad y protección de rutas privadas.
+- 🔐 Autenticación segura mediante JWT.
+- 📷 Escaneo de códigos QR para consultar productos.
+- 📦 Consulta de stock en tiempo real.
+- ➕ Actualización de existencias.
+- ⚠️ Validaciones para evitar stock negativo.
+- 💾 Persistencia de sesión con AsyncStorage.
 
-Arquitectura: Controladores y rutas segmentadas para mayor escalabilidad.
+---
 
-Frontend (Aplicación de inventario)
-React Native: Desarrollo móvil multiplataforma.
+# 🛠️ Stack Tecnológico
 
-React Navigation: Gestión de flujo de pantallas mediante Stack Navigator.
+## 🔧 Backend — `inventario-api`
 
-Lector QR: Integración con la cámara para captura de identificadores únicos.
+- Node.js
+- Express.js
+- JWT (JSON Web Tokens)
+- Arquitectura basada en rutas y controladores
 
-AsyncStorage: Persistencia local del token de sesión para mantener el login.
+### Funcionalidades del Backend
+- Login seguro
+- Protección de rutas privadas
+- Gestión de productos
+- Validaciones de inventario
 
-🚀 Guía de Ejecución
-1. Iniciar el Servidor (Backend)
-Bash
+---
+
+## 📱 Frontend — `Aplicación de inventario`
+
+- React Native
+- Expo
+- React Navigation
+- AsyncStorage
+- QR Scanner
+
+### Funcionalidades del Frontend
+- Inicio de sesión
+- Navegación entre pantallas
+- Escaneo QR
+- Consulta de productos
+- Actualización de stock
+
+---
+
+# 🚀 Guía de Ejecución
+
+## 1️⃣ Clonar el repositorio
+
+```bash
+git clone URL_DEL_REPOSITORIO
+```
+
+---
+
+## 2️⃣ Ejecutar el Backend
+
+```bash
 cd inventario-api
 npm install
 npm start
-2. Iniciar la Aplicación (Frontend)
-Bash
+```
+
+Servidor ejecutándose en:
+
+```bash
+http://localhost:3000
+```
+
+---
+
+## 3️⃣ Ejecutar el Frontend
+
+```bash
 cd "Aplicación de inventario"
 npm install
 npx expo start
-📁 Estructura del Proyecto
-inventario-api/: Contiene los endpoints de autenticación y lógica de productos.
+```
 
-Aplicación de inventario/:
+Luego:
 
-screens/: Pantallas de Login, Products, Scanner y ProductDetails.
+- Escanear el QR con Expo Go
+- O ejecutar en emulador Android/iOS
 
-services/: Lógica de conexión y consumo de la API REST.
+---
 
-navigation/: Configuración del flujo de navegación de la app.
+# 📁 Estructura del Proyecto
 
-🎥 Video de Demostración
-▶️ Ver Video del Proyecto en YouTube
+```bash
+inventario-api/
+│
+├── controllers/
+├── routes/
+├── middleware/
+├── models/
+└── server.js
+
+Aplicación de inventario/
+│
+├── screens/
+├── services/
+├── navigation/
+├── components/
+└── App.js
+```
+
+---
+
+# 📱 Pantallas Principales
+
+- 🔑 Login
+- 📦 Lista de Productos
+- 📷 Escáner QR
+- 📄 Detalle de Producto
+
+---
+
+# 🔒 Seguridad
+
+El sistema utiliza autenticación basada en JWT para proteger las rutas privadas y garantizar el acceso seguro a la información.
+
+El token se almacena localmente utilizando AsyncStorage para mantener la sesión activa.
+
+---
+
+# 🎥 Video de Demostración
+
+▶️ [Ver video del proyecto en YouTube](#)
+
+---
+
+# 📌 Estado del Proyecto
+
+✅ Proyecto finalizado  
+✅ Aplicación funcional  
+✅ API conectada correctamente  
+✅ Escaneo QR operativo  
+
+---
+
+# 👨‍💻 Autores
+
+**Paola Castillo**  
+**Ángel Alemán**
+
+Universidad Don Bosco — 2026
