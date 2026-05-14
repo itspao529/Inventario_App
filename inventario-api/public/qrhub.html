@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>STOCKR - QR Hub con Emojis</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: #0a0a0f; 
+            color: white; 
+            margin: 0; 
+            padding: 40px; 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        h1 { color: #7c3aed; letter-spacing: 3px; margin-bottom: 10px; }
+        .subtitle { color: #6b7280; margin-bottom: 40px; font-size: 14px; }
+        .grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); 
+            gap: 25px; 
+            width: 100%;
+            max-width: 1200px;
+        }
+        .card { 
+            background: #13131f; 
+            padding: 25px; 
+            border-radius: 20px; 
+            border: 1px solid #1e1e2e; 
+            display: flex;
+            flex-direction: column;
+            align-items: center; /* Centra todo el contenido */
+            text-align: center;
+            transition: transform 0.2s;
+        }
+        .card:hover { transform: translateY(-5px); border-color: #7c3aed; }
+        .emoji-header { font-size: 40px; margin-bottom: 15px; }
+        .qr-bg { 
+            background: white; 
+            padding: 12px; 
+            border-radius: 12px; 
+            display: flex;
+            justify-content: center;
+        }
+        .prod-name { font-size: 14px; font-weight: 600; margin: 15px 0 8px 0; min-height: 34px; }
+        .id-badge { 
+            background: #7c3aed22; 
+            color: #a78bfa; 
+            font-size: 11px; 
+            font-weight: bold; 
+            padding: 4px 12px; 
+            border-radius: 8px; 
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+    <h1>STOCKR QR HUB</h1>
+    <p class="subtitle">Panel de Control de Inventario v2.0</p>
+    <div id="grid" class="grid"></div>
+
+    <script>
+        const productos = [
+            {id:"PROD-001", n:"Laptop HP Pavilion", e:"💻"},
+            {id:"PROD-002", n:"Mouse Logitech MX", e:"🖱️"},
+            {id:"PROD-003", n:"Teclado Mecánico RGB", e:"⌨️"},
+            {id:"PROD-004", n:"Monitor Samsung 24\"", e:"🖥️"},
+            {id:"PROD-005", n:"Sony WH-1000XM5", e:"🎧"},
+            {id:"PROD-006", n:"Webcam Logitech C920", e:"📷"},
+            {id:"PROD-007", n:"HDD Externo 2TB", e:"💾"},
+            {id:"PROD-008", n:"Hub USB-C 7 en 1", e:"🔌"},
+            {id:"PROD-009", n:"iPad Air 5ta Gen", e:"平板 (Tablet)"}, /* Usando emoji de tablet */
+            {id:"PROD-010", n:"Silla Ergonómica", e:"💺"},
+            {id:"PROD-011", n:"Impresora LaserJet", e:"🖨️"},
+            {id:"PROD-012", n:"Router WiFi 6", e:"🌐"},
+            {id:"PROD-013", n:"Switch 24 Puertos", e:"🎛️"},
+            {id:"PROD-014", n:"UPS 1500VA", e:"🔋"},
+            {id:"PROD-015", n:"Proyector Epson", e:"📽️"}
+        ];
+
+        // Nota: Corregí el emoji del iPad que a veces da problemas en consola
+        productos[8].e = "📱"; 
+
+        const grid = document.getElementById('grid');
+        productos.forEach(p => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.innerHTML = `
+                <div class="emoji-header">${p.e}</div>
+                <div class="qr-bg" id="q-${p.id}"></div>
+                <div class="prod-name">${p.n}</div>
+                <div class="id-badge">${p.id}</div>
+            `;
+            grid.appendChild(card);
+            new QRCode(document.getElementById(`q-${p.id}`), {
+                text: p.id,
+                width: 130,
+                height: 130,
+                colorDark : "#000000",
+                colorLight : "#ffffff",
+                correctLevel : QRCode.CorrectLevel.H
+            });
+        });
+    </script>
+</body>
+</html>
