@@ -79,7 +79,7 @@ La aplicación permite:
 ## 1️⃣ Clonar el repositorio
 
 ```bash
-git clone URL_DEL_REPOSITORIO
+git clone https://github.com/itspao529/Inventario_App.git
 ```
 
 ---
